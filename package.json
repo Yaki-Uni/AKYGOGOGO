@@ -1,0 +1,13 @@
+{
+  "name": "captain-go",
+  "version": "1.0.0",
+  "description": "船长向前冲 —— HTML5 横版自动前进射击小游戏",
+  "scripts": {
+    "dev":     "python3 -m http.server 3000",
+    "preview": "python3 -m http.server 8080",
+    "build":   "echo 纯静态项目，无需构建。直接将整个文件夹部署到 GitHub Pages 即可。"
+  },
+  "keywords": ["game", "html5", "canvas", "mobile"],
+  "author": "",
+  "license": "MIT"
+}

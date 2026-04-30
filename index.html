@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+
+    <!--
+        移动端视口配置：
+        - width=device-width : 以设备物理宽度为视口宽度
+        - initial-scale=1.0  : 默认不缩放
+        - maximum-scale=1.0  : 禁止用户手动双指缩放（避免干扰游戏操作）
+        - user-scalable=no   : 同上（iOS Safari 兼容写法）
+        - viewport-fit=cover : 刘海屏/圆角屏全屏适配
+    -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <!-- iOS PWA 全屏支持 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Android Chrome PWA 全屏支持 -->
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <title>船长向前冲</title>
+
+    <!--
+        缓存刷新机制：
+        在 CSS / JS 引用后附加 ?v=版本号 参数。
+        每次发布新版本时，同步修改此处的版本号（与 src/config/version.js 保持一致），
+        浏览器会将带有不同 query string 的 URL 视为新资源，强制重新下载。
+    -->
+    <link rel="stylesheet" href="styles/reset.css?v=1.0.0">
+    <link rel="stylesheet" href="styles/game.css?v=1.0.0">
+</head>
+<body>
+    <!-- 游戏容器：提供全屏黑色背景 -->
+    <div id="game-container">
+        <!-- Canvas：游戏渲染主画布，尺寸和位置由 JS 自适应计算 -->
+        <canvas id="game-canvas"></canvas>
+    </div>
+
+    <!--
+        type="module" 启用 ES Modules 支持（现代浏览器均支持）。
+        ?v= 参数用于入口文件的缓存刷新（内部 import 语句不受影响，
+        但入口文件变化会触发重新解析整个模块图）。
+    -->
+    <script type="module" src="src/main.js?v=1.0.0"></script>
+</body>
+</html>

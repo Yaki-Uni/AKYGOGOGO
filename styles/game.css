@@ -1,0 +1,28 @@
+/* 游戏主样式 */
+
+/* 游戏容器：全屏黑色背景，Canvas 居中 */
+#game-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+}
+
+/* Canvas 绝对定位，由 JS 动态计算尺寸和位置 */
+#game-canvas {
+    display: block;
+    position: absolute;
+    cursor: crosshair;
+    /* 禁止浏览器默认的触摸手势（缩放/滚动），确保拖拽只作用于游戏 */
+    touch-action: none;
+}
+
+/* 禁止文字选中与回弹滚动，优化移动端体验 */
+body {
+    user-select: none;
+    -webkit-user-select: none;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+}
